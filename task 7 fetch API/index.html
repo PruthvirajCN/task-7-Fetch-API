@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FetchPro — Fetch API Users</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="FetchPro demo — attractive UI showing users from JSONPlaceholder via Fetch API." />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- left hero + right controls -->
+    <header class="header-grid">
+
+      <!-- HERO (fills the previously empty space) -->
+      <section class="hero">
+        <!-- big AI-generated emblem -->
+        <div class="emblem-wrap">
+          <img src="/mnt/data/A_digital_vector_graphic_features_two_logos:_Fetch.png"
+            class="emblem"
+             alt="FetchPro logo">
+
+        </div>
+
+        <div class="hero-text">
+          <h1>FetchPro</h1>
+          <p class="kicker">Fetch API • Users Gallery</p>
+          <p class="lead">A polished demo that fetches user data from <code>jsonplaceholder.typicode.com/users</code>, with search, sort, and map links. Clean spacing, crisp visuals and brand identity.</p>
+
+          <div class="hero-actions">
+            <button id="load" class="btn primary large">Load users</button>
+            <button id="reload" class="btn ghost large">Refetch</button>
+            <button id="clear" class="btn outline large">Clear</button>
+          </div>
+
+          <div class="badges">
+            <!-- inline SVG brand badge (created to match project name) -->
+            <span class="brand-badge">
+              <svg viewBox="0 0 100 32" width="100" height="32" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#06b6d4"/>
+                    <stop offset="1" stop-color="#7c3aed"/>
+                  </linearGradient>
+                </defs>
+                <rect rx="6" width="100" height="32" fill="url(#g1)"/>
+                <text x="50" y="21" fill="#fff" font-family="Inter,Segoe UI,Arial" font-weight="700" font-size="14" text-anchor="middle">FetchPro</text>
+              </svg>
+            </span>
+
+            <!-- small partner/logo pill using the same AI image (keeps consistent identity) -->
+            <span class="small-logo">
+              <img src="/mnt/data/A_digital_vector_graphic_features_two_logos:_Fetch.png" alt="mini logo">
+              <strong>API Demo</strong>
+            </span>
+
+            <span class="stat">
+              <strong id="count">0</strong>
+              <small>users</small>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: search / sort / status (compact) -->
+      <aside class="controls-panel">
+        <div class="control-card">
+          <label for="search" class="label">Search</label>
+          <input id="search" type="search" placeholder="Search name, email or city..." />
+
+          <label for="sort" class="label">Sort</label>
+          <select id="sort">
+            <option value="none">Sort: None</option>
+            <option value="name-asc">Name ↑</option>
+            <option value="name-desc">Name ↓</option>
+            <option value="city-asc">City ↑</option>
+          </select>
+
+          <div id="statusBar" class="status">Ready — press <strong>Load users</strong></div>
+        </div>
+
+        <div class="instructions">
+          <h4>Quick tips</h4>
+          <ul>
+            <li>Click <strong>Load users</strong> to fetch.</li>
+            <li>Try search for <em>Leanne</em> or <em>Bret</em>.</li>
+            <li>Turn off network to test offline handling.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </header>
+
+    <!-- MAIN: results and messages -->
+    <main class="main">
+      <section id="output" class="cards" aria-live="polite"></section>
+      <div id="msg" class="message" role="status" aria-live="assertive"></div>
+    </main>
+
+    <footer class="footer">
+      <div>Built by Pruthviraj CN</div>
+      <div>Want a favicon or brand kit? Ask me — I can generate one.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
